@@ -7,46 +7,38 @@ const mensaje = document.getElementById("mensaje");
 const botones = document.getElementById("botones");
 
 // =================================
-// BOTÓN NO: ESCAPAR AL HACER CLIC
+// BOTÓN NO: MOVER SOLAMENTE AL HACER CLIC
 // =================================
 
 btnNo.addEventListener("click", () => {
 
     const margen = 15;
 
-    // Dimensiones de la pantalla
+    // Tamaño de la pantalla
     const anchoPantalla = document.documentElement.clientWidth;
     const altoPantalla = document.documentElement.clientHeight;
 
-    // Dimensiones del botón
+    // Tamaño del botón
     const anchoBoton = btnNo.offsetWidth;
     const altoBoton = btnNo.offsetHeight;
 
-    // Calcular límites para que no salga de pantalla
-    const maxX = Math.max(
-        margen,
-        anchoPantalla - anchoBoton - margen
-    );
+    // Calcular límites
+    const maxX = Math.max(margen, anchoPantalla - anchoBoton - margen);
+    const maxY = Math.max(margen, altoPantalla - altoBoton - margen);
 
-    const maxY = Math.max(
-        margen,
-        altoPantalla - altoBoton - margen
-    );
-
-    // Posiciones aleatorias
+    // Generar posiciones aleatorias
     const nuevaX = margen + Math.random() * (maxX - margen);
     const nuevaY = margen + Math.random() * (maxY - margen);
 
     // Mover el botón
     btnNo.style.position = "fixed";
-
     btnNo.style.left = nuevaX + "px";
     btnNo.style.top = nuevaY + "px";
 
 });
 
 // =================================
-// BOTÓN SÍ: MOSTRAR MENSAJE
+// BOTÓN SÍ: ACEPTAR INVITACIÓN
 // =================================
 
 btnSi.addEventListener("click", () => {
@@ -57,10 +49,10 @@ btnSi.addEventListener("click", () => {
     // Ocultar botones
     botones.classList.add("oculto");
 
-    // Ocultar botón NO si estaba escapando
+    // Ocultar botón NO
     btnNo.style.display = "none";
 
-    // Mostrar mensaje final
+    // Mostrar mensaje
     mensaje.classList.remove("oculto");
 
 });
