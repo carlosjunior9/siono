@@ -76,7 +76,7 @@ button {
 #btnNo {
     background: #e74c3c;
     color: white;
-    position: fixed;
+    position: static;
     z-index: 10;
 }
 

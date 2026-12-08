@@ -13,33 +13,24 @@ function moverBoton() {
     const botonAncho = btnNo.offsetWidth;
     const botonAlto = btnNo.offsetHeight;
 
-    // Márgenes para que nunca salga de la pantalla
     const margen = 10;
 
     const maxX = ancho - botonAncho - margen;
     const maxY = alto - botonAlto - margen;
 
-    const minX = margen;
-    const minY = margen;
+    const nuevaX = Math.random() * (maxX - margen) + margen;
+    const nuevaY = Math.random() * (maxY - margen) + margen;
 
-    const nuevaX = Math.random() * (maxX - minX) + minX;
-    const nuevaY = Math.random() * (maxY - minY) + minY;
-
+    // Cambiar a posición fija solamente cuando se presione NO
+    btnNo.style.position = "fixed";
     btnNo.style.left = nuevaX + "px";
     btnNo.style.top = nuevaY + "px";
 }
 
-// Escapar cuando intenten tocarlo o acercarse
-btnNo.addEventListener("pointerdown", (e) => {
+// El botón NO solo se mueve cuando lo presionan
+btnNo.addEventListener("click", (e) => {
     e.preventDefault();
     moverBoton();
-});
-
-// También escapar cuando el cursor se acerque en PC
-btnNo.addEventListener("pointerenter", (e) => {
-    if (e.pointerType === "mouse") {
-        moverBoton();
-    }
 });
 
 // Cuando presionen SÍ
@@ -51,9 +42,10 @@ btnSi.addEventListener("click", () => {
     mensaje.classList.remove("oculto");
 });
 
-// Si cambia el tamaño de la pantalla
+// Adaptar si cambia el tamaño de pantalla
 window.addEventListener("resize", () => {
-    if (btnNo.style.display !== "none") {
+    if (btnNo.style.position === "fixed" &&
+        btnNo.style.display !== "none") {
         moverBoton();
     }
 });
