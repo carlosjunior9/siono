@@ -1,94 +1,331 @@
 
+/* REINICIO GENERAL */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* FONDO PRINCIPAL */
 body {
     min-height: 100vh;
     min-height: 100dvh;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #fff0c2, #ffcf91, #ffab91);
+
+    background: linear-gradient(
+        135deg,
+        #fff0c2,
+        #ffcf91,
+        #ffab91
+    );
+
     overflow: hidden;
     padding: 20px;
 }
 
-.contenedor {
+/* =================================
+   FONDO DE POLLITOS ANIMADOS
+================================= */
+
+.fondo-pollitos {
+    position: fixed;
+    inset: 0;
+
     width: 100%;
-    max-width: 650px;
-    min-height: 350px;
+    height: 100%;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.pollito {
+    position: absolute;
+
+    font-size: 35px;
+
+    opacity: 0.75;
+
+    animation: caminar 12s linear infinite;
+}
+
+/* POSICIONES Y VELOCIDADES */
+
+.p1 {
+    top: 10%;
+    left: -10%;
+    animation-duration: 14s;
+}
+
+.p2 {
+    top: 25%;
+    left: -10%;
+    animation-duration: 19s;
+    animation-delay: 2s;
+}
+
+.p3 {
+    top: 45%;
+    left: -10%;
+    animation-duration: 16s;
+    animation-delay: 4s;
+}
+
+.p4 {
+    top: 65%;
+    left: -10%;
+    animation-duration: 21s;
+    animation-delay: 1s;
+}
+
+.p5 {
+    top: 80%;
+    left: -10%;
+    animation-duration: 17s;
+    animation-delay: 5s;
+}
+
+.p6 {
+    top: 15%;
+    left: 110%;
+    animation-name: caminarInverso;
+    animation-duration: 18s;
+}
+
+.p7 {
+    top: 35%;
+    left: 110%;
+    animation-name: caminarInverso;
+    animation-duration: 15s;
+    animation-delay: 3s;
+}
+
+.p8 {
+    top: 55%;
+    left: 110%;
+    animation-name: caminarInverso;
+    animation-duration: 20s;
+    animation-delay: 2s;
+}
+
+.p9 {
+    top: 75%;
+    left: 110%;
+    animation-name: caminarInverso;
+    animation-duration: 16s;
+    animation-delay: 6s;
+}
+
+.p10 {
+    top: 90%;
+    left: -10%;
+    animation-duration: 22s;
+    animation-delay: 3s;
+}
+
+/* ANIMACIÓN DE IZQUIERDA A DERECHA */
+
+@keyframes caminar {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateX(30vw) translateY(-25px) rotate(15deg);
+    }
+
+    50% {
+        transform: translateX(60vw) translateY(20px) rotate(-15deg);
+    }
+
+    75% {
+        transform: translateX(90vw) translateY(-20px) rotate(15deg);
+    }
+
+    100% {
+        transform: translateX(120vw) translateY(0) rotate(0deg);
+    }
+}
+
+/* ANIMACIÓN DE DERECHA A IZQUIERDA */
+
+@keyframes caminarInverso {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateX(-30vw) translateY(20px) rotate(-15deg);
+    }
+
+    50% {
+        transform: translateX(-60vw) translateY(-20px) rotate(15deg);
+    }
+
+    75% {
+        transform: translateX(-90vw) translateY(20px) rotate(-15deg);
+    }
+
+    100% {
+        transform: translateX(-120vw) translateY(0) rotate(0deg);
+    }
+}
+
+/* =================================
+   TARJETA PRINCIPAL
+================================= */
+
+.contenedor {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 850px;
+
+    min-height: 470px;
+
     background: white;
-    border-radius: 25px;
-    padding: 40px 25px;
+
+    border-radius: 30px;
+
+    padding: 50px 35px;
+
     text-align: center;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+
     display: flex;
     flex-direction: column;
+
     justify-content: center;
     align-items: center;
-    gap: 25px;
+
+    gap: 30px;
 }
+
+/* EMOJIS SUPERIORES */
 
 .emoji {
-    font-size: 65px;
+    font-size: 75px;
+
+    animation: saltar 2s ease-in-out infinite;
 }
 
-h1 {
-    color: #d35400;
-    font-size: clamp(22px, 5vw, 34px);
-    line-height: 1.4;
+@keyframes saltar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
 }
+
+/* PREGUNTA */
+
+h1 {
+    color: #c65308;
+
+    font-size: clamp(23px, 4vw, 42px);
+
+    line-height: 1.4;
+
+    font-weight: bold;
+}
+
+/* =================================
+   BOTONES
+================================= */
 
 .botones {
     display: flex;
+
     justify-content: center;
     align-items: center;
+
     gap: 25px;
+
     width: 100%;
     min-height: 65px;
+
+    position: relative;
 }
 
 button {
     border: none;
-    padding: 15px 35px;
-    border-radius: 30px;
-    font-size: 18px;
+
+    padding: 17px 38px;
+
+    border-radius: 40px;
+
+    font-size: 19px;
     font-weight: bold;
+
     cursor: pointer;
-    transition: transform 0.2s, background 0.2s;
+
+    white-space: nowrap;
+
     touch-action: manipulation;
+
+    transition: transform 0.2s, background 0.2s;
 }
 
+/* BOTÓN SÍ */
+
 #btnSi {
+    display: inline-block;
+
+    position: static;
+
     background: #2ecc71;
+
     color: white;
+
+    z-index: 2;
 }
 
 #btnSi:hover {
     background: #27ae60;
+
     transform: scale(1.1);
 }
 
+/* BOTÓN NO */
+
 #btnNo {
-    background: #e74c3c;
-    color: white;
+    display: inline-block;
+
     position: static;
+
+    background: #e74c3c;
+
+    color: white;
+
     z-index: 10;
 }
 
+/* =================================
+   MENSAJE FINAL
+================================= */
+
 #mensaje {
     color: #e67e22;
-    font-size: clamp(22px, 5vw, 32px);
+
+    font-size: clamp(22px, 4vw, 38px);
+
     line-height: 1.5;
-    animation: aparecer 0.6s ease;
+
+    animation: aparecer 0.7s ease;
 }
 
 .oculto {
-    display: none;
+    display: none !important;
 }
 
 @keyframes aparecer {
@@ -103,18 +340,67 @@ button {
     }
 }
 
-@media (max-width: 480px) {
+/* =================================
+   ADAPTACIÓN PARA CELULARES
+================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
     .contenedor {
-        padding: 30px 18px;
-        min-height: 320px;
+        min-height: 350px;
+
+        padding: 35px 18px;
+
+        border-radius: 22px;
+
+        gap: 25px;
     }
 
     .emoji {
-        font-size: 50px;
+        font-size: 55px;
+    }
+
+    h1 {
+        font-size: clamp(22px, 6vw, 30px);
+    }
+
+    .botones {
+        gap: 15px;
     }
 
     button {
-        padding: 13px 25px;
+        padding: 14px 27px;
+
         font-size: 16px;
+    }
+
+    .pollito {
+        font-size: 27px;
+    }
+
+    #mensaje {
+        font-size: 24px;
+    }
+}
+
+/* CELULARES MUY PEQUEÑOS */
+
+@media (max-width: 360px) {
+
+    .contenedor {
+        padding: 25px 12px;
+    }
+
+    button {
+        padding: 12px 20px;
+        font-size: 15px;
+    }
+
+    .botones {
+        gap: 10px;
     }
 }
